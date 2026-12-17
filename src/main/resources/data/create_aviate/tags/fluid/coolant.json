@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "estrogen:horse_urine", "required": false },
+    { "id": "estrogen:flowing_horse_urine", "required": false }
+  ]
+}

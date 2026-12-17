@@ -17,6 +17,8 @@ Compat works with fuels listed above, from addons like **create:petrochem** **cr
 
 tfmg lubrication oil and petrochem lubircant work in the oil sump same as castor oil
 
+horse urine from create estrogen works as coolant  put it in the coolant intake on a liquid cooled engine
+
 for modpacks you can add more fuids to `create_aviate_fuel_compat:piston_fuels` in a datapack
 
 
