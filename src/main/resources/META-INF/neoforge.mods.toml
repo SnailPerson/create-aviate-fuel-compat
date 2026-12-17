@@ -4,9 +4,9 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "create_aviate_fuel_compat"
-version = "1.1.0"
+version = "1.2.0"
 displayName = "Create Aviate Fuel Compat"
-description = "Lets Create: Aviate engines burn compatible fluids from other mods directly."
+description = "lets aviate engines use more fules and lube oils"
 
 [[mixins]]
 config = "create_aviate_fuel_compat.mixins.json"

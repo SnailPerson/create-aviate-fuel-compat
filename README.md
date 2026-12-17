@@ -15,6 +15,8 @@ for now, the fuels have the same power/potency and fuel use for each engine sinc
 
 Compat works with fuels listed above, from addons like **create:petrochem** **create:the factory must grow** and **create:diesel generators** 
 
+tfmg lubrication oil and petrochem lubircant work in the oil sump same as castor oil
+
 for modpacks you can add more fuids to `create_aviate_fuel_compat:piston_fuels` in a datapack
 
 
