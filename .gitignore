@@ -1,0 +1,6 @@
+.DS_Store
+.gradle/
+build/
+run/
+/create_aviate-0.1.0-beta/
+/create_aviate-0.1.0-beta.jar

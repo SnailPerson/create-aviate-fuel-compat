@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "create_aviate_fuel_compat"
+version = "1.1.0"
+displayName = "Create Aviate Fuel Compat"
+description = "Lets Create: Aviate engines burn compatible fluids from other mods directly."
+
+[[mixins]]
+config = "create_aviate_fuel_compat.mixins.json"
+
+[[dependencies.create_aviate_fuel_compat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.235,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.create_aviate_fuel_compat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.create_aviate_fuel_compat]]
+modId = "create_aviate"
+type = "required"
+versionRange = "[0.1.0-beta]"
+ordering = "AFTER"
+side = "BOTH"

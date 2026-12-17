@@ -1,0 +1,8 @@
+{
+  "values": [
+    { "id": "#c:kerosene", "required": false },
+    { "id": "#c:jet_fuel", "required": false },
+    { "id": "#c:diesel", "required": false },
+    { "id": "#c:biodiesel", "required": false }
+  ]
+}

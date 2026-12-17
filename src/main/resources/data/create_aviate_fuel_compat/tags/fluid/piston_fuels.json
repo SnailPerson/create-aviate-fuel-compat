@@ -1,0 +1,10 @@
+{
+  "values": [
+    { "id": "#c:gasoline", "required": false },
+    { "id": "#c:avgas", "required": false },
+    { "id": "#c:ethanol", "required": false },
+    { "id": "#c:bioethanol", "required": false },
+    { "id": "createaddition:bioethanol", "required": false },
+    { "id": "createaddition:flowing_bioethanol", "required": false }
+  ]
+}

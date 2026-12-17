@@ -1,0 +1,41 @@
+package dev.aviatefuelcompat.mixin;
+
+import com.cappe.aviate.content.EngineFuel;
+import dev.aviatefuelcompat.CreateAviateFuelCompat;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(targets = {
+        "com.cappe.aviate.content.AircraftEngineBlockEntity",
+        "com.cappe.aviate.content.TurbopropEngineBlockEntity"
+}, remap = false)
+abstract class EngineFuelMixin {
+    @Shadow(remap = false)
+    public abstract FluidTank getTank();
+
+    @Inject(method = "addBehaviours(Ljava/util/List;)V", at = @At(value = "INVOKE", shift = At.Shift.AFTER,
+            target = "Lcom/cappe/aviate/content/EngineFuel;restrict(Lcom/simibubi/create/foundation/blockEntity/behaviour/fluid/SmartFluidTankBehaviour;)V"))
+    private void aviateFuelCompat$installFuelValidator(CallbackInfo ci) {
+        getTank().setValidator(this::aviateFuelCompat$acceptsFuel);
+    }
+
+    @Redirect(method = "validFS()Z", at = @At(value = "INVOKE", target =
+            "Lcom/cappe/aviate/content/EngineFuel;isFuel(Lnet/neoforged/neoforge/fluids/FluidStack;)Z"))
+    private boolean aviateFuelCompat$canBurn(FluidStack fuel) {
+        return aviateFuelCompat$acceptsFuel(fuel);
+    }
+
+    @Unique
+    private boolean aviateFuelCompat$acceptsFuel(FluidStack fuel) {
+        return EngineFuel.isFuel(fuel)
+                || CreateAviateFuelCompat.acceptsAdditionalFuel(((BlockEntity) (Object) this).getBlockState(), fuel);
+    }
+}
