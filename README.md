@@ -1,24 +1,21 @@
-# Create Aviate Fuel Compat
+## Create Aviate Fuel Compat
 
-lets aviate engines run on other fuels without making octanated lava first
+lets aviate engines run on other fuels without making octanated lava the only fuel available.
 
-made for minecraft 1.21.1 neoforge and create aviate 0.1.0-beta  put the jar in mods with aviate on the client and server
+Addon is for minecraft 1.21.1, Deps are create aviate (currently "create_aviate-0.1.0-beta" taken from discord).
 
-| Aviate engine | Additional fuels |
-| --- | --- |
-| Inline, A-Bank, V-Bank, Boxer, Radial, Large Radial, Rotary | Gasoline, avgas, ethanol, and bioethanol (including Biofuel from Create Crafts & Additions) |
-| Turboprop | Kerosene, jet fuel, diesel, and biodiesel |
 
-fill it thru the usual fuel inlet or hose  octanated lava works too
+All aviate Engines can now use: 
+Gasoline, avgas, ethanol, and bioethanol + biofuel (onto-lava can still be used)
 
-same power and fuel use for each engine since aviate has those values fixed
 
-works with fuels from petrochem tfmg diesel generators and crafts & additions
 
-for modpacks you can add more fuids to `create_aviate_fuel_compat:piston_fuels` or `create_aviate_fuel_compat:turboprop_fuels` in a datapack
 
-## Build
+for now, the fuels have the same power/potency and fuel use for each engine since aviate has those values hardcoded for now. Maybe future update yk yk
 
-get jdk 21 and put `create_aviate-0.1.0-beta.jar` next to `build.gradle` then run `./gradlew build`  jar ends up in `build/libs/`
+Compat works with fuels listed above, from addons like **create:petrochem** **create:the factory must grow** and **create:diesel generators** 
 
-if the aviate jar is somewhere else use `-PaviateJar=/path/to/aviate.jar`
+for modpacks you can add more fuids to `create_aviate_fuel_compat:piston_fuels` in a datapack
+
+
+
