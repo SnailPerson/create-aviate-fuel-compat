@@ -4,7 +4,7 @@ license = "All Rights Reserved"
 
 [[mods]]
 modId = "create_aviate_fuel_compat"
-version = "1.1.0"
+version = "1.2.0"
 displayName = "Create Aviate Fuel Compat"
 description = "lets aviate engines use more fules lube oils and coolant"
 
