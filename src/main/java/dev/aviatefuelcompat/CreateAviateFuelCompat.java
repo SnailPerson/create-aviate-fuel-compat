@@ -7,6 +7,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -21,7 +23,12 @@ public final class CreateAviateFuelCompat {
     private static final TagKey<Fluid> TURBOPROP_FUELS = TagKey.create(Registries.FLUID,
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "turboprop_fuels"));
 
+    public CreateAviateFuelCompat(ModContainer container, IEventBus modBus) {
+        EngineConfig.register(container, modBus);
+    }
+
     public static boolean acceptsAdditionalFuel(BlockState engine, FluidStack fuel) {
-        return fuel != null && !fuel.isEmpty() && fuel.is(engine.is(TURBOPROP) ? TURBOPROP_FUELS : PISTON_FUELS);
+        return fuel != null && !fuel.isEmpty() && (engine.is(TURBOPROP) ? fuel.is(TURBOPROP_FUELS)
+                : fuel.is(PISTON_FUELS) || EngineConfig.acceptsFuel(engine, fuel));
     }
 }

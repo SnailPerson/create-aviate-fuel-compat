@@ -3,7 +3,7 @@
   "minVersion": "0.8.7",
   "package": "dev.aviatefuelcompat.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["EngineFuelMixin"],
+  "mixins": ["EngineFuelMixin", "EngineCoolingMixin", "FuelConsumptionDisplayMixin"],
   "injectors": {
     "defaultRequire": 1
   }

@@ -1,7 +1,9 @@
 package dev.aviatefuelcompat.mixin;
 
 import com.cappe.aviate.content.EngineFuel;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.aviatefuelcompat.CreateAviateFuelCompat;
+import dev.aviatefuelcompat.EngineConfig;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -31,6 +33,20 @@ abstract class EngineFuelMixin {
             "Lcom/cappe/aviate/content/EngineFuel;isFuel(Lnet/neoforged/neoforge/fluids/FluidStack;)Z"))
     private boolean aviateFuelCompat$canBurn(FluidStack fuel) {
         return aviateFuelCompat$acceptsFuel(fuel);
+    }
+
+    // The first burn-rate call supplies the stock load for the cooling and oil calculation.
+    @ModifyExpressionValue(method = "tick()V", at = @At(value = "INVOKE", target = "fuelBurnPerTick()F", ordinal = 1))
+    private float aviateFuelCompat$scaleFuelDraw(float rate) {
+        return EngineConfig.scaleFuelConsumption(rate);
+    }
+
+    @ModifyExpressionValue(method = {
+            "write(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V",
+            "readingFuelFlow()F"
+    }, at = @At(value = "INVOKE", target = "fuelBurnPerTick()F"), require = 2)
+    private float aviateFuelCompat$scaleFuelGauge(float rate) {
+        return EngineConfig.scaleFuelConsumption(rate);
     }
 
     @Unique
