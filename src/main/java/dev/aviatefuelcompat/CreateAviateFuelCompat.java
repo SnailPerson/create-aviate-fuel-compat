@@ -1,5 +1,6 @@
 package dev.aviatefuelcompat;
 
+import com.cappe.aviate.content.EngineFuel;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -27,8 +28,15 @@ public final class CreateAviateFuelCompat {
         EngineConfig.register(container, modBus);
     }
 
-    public static boolean acceptsAdditionalFuel(BlockState engine, FluidStack fuel) {
-        return fuel != null && !fuel.isEmpty() && (engine.is(TURBOPROP) ? fuel.is(TURBOPROP_FUELS)
-                : fuel.is(PISTON_FUELS) || EngineConfig.acceptsFuel(engine, fuel));
+    public static boolean acceptsFuel(BlockState engine, FluidStack fuel) {
+        if (fuel == null || fuel.isEmpty()) {
+            return false;
+        }
+        var aviateFuel = EngineFuel.isFuel(fuel);
+        if (engine.is(TURBOPROP)) {
+            return aviateFuel || fuel.is(TURBOPROP_FUELS);
+        }
+        // config gets the last say on piston fules
+        return EngineConfig.acceptsFuel(engine, fuel, aviateFuel || fuel.is(PISTON_FUELS));
     }
 }

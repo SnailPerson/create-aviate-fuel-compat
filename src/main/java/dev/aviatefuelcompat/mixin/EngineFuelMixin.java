@@ -1,6 +1,5 @@
 package dev.aviatefuelcompat.mixin;
 
-import com.cappe.aviate.content.EngineFuel;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import dev.aviatefuelcompat.CreateAviateFuelCompat;
 import dev.aviatefuelcompat.EngineConfig;
@@ -35,7 +34,7 @@ abstract class EngineFuelMixin {
         return aviateFuelCompat$acceptsFuel(fuel);
     }
 
-    // The first burn-rate call supplies the stock load for the cooling and oil calculation.
+    // first burn call is for cooling and oil maths
     @ModifyExpressionValue(method = "tick()V", at = @At(value = "INVOKE", target = "fuelBurnPerTick()F", ordinal = 1))
     private float aviateFuelCompat$scaleFuelDraw(float rate) {
         return EngineConfig.scaleFuelConsumption(rate);
@@ -51,7 +50,6 @@ abstract class EngineFuelMixin {
 
     @Unique
     private boolean aviateFuelCompat$acceptsFuel(FluidStack fuel) {
-        return EngineFuel.isFuel(fuel)
-                || CreateAviateFuelCompat.acceptsAdditionalFuel(((BlockEntity) (Object) this).getBlockState(), fuel);
+        return CreateAviateFuelCompat.acceptsFuel(((BlockEntity) (Object) this).getBlockState(), fuel);
     }
 }

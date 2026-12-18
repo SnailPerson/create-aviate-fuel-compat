@@ -11,15 +11,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 abstract class EngineCoolingMixin {
     @ModifyReturnValue(method = "isOil", at = @At("RETURN"))
     private static boolean aviateFuelCompat$acceptConfiguredOil(boolean accepted, FluidStack fluid) {
-        return accepted || EngineConfig.acceptsOil(fluid);
+        return EngineConfig.acceptsOil(fluid, accepted);
     }
 
     @ModifyReturnValue(method = "isCoolant", at = @At("RETURN"))
     private static boolean aviateFuelCompat$acceptConfiguredCoolant(boolean accepted, FluidStack fluid) {
-        return accepted || EngineConfig.acceptsCoolant(fluid);
+        return EngineConfig.acceptsCoolant(fluid, accepted);
     }
 
-    // Aviate uses this argument only to accumulate the fractional oil draw.
+    // this arg is just for the little bits of oil used each tick
     @ModifyVariable(method = "tick(Lnet/minecraft/world/level/block/entity/BlockEntity;Ljava/util/List;ZFFFF)Z",
             at = @At("HEAD"), argsOnly = true, index = 6)
     private float aviateFuelCompat$scaleOilDraw(float burnRate) {
