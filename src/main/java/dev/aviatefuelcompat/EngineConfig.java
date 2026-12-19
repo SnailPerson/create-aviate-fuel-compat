@@ -67,8 +67,8 @@ public final class EngineConfig {
     }
 
     private final ModConfigSpec.BooleanValue fullFluidLists;
-    private final ModConfigSpec.DoubleValue fuelConsumption;
-    private final ModConfigSpec.DoubleValue oilConsumption;
+    private final ModConfigSpec.ConfigValue<Number> fuelConsumption;
+    private final ModConfigSpec.ConfigValue<Number> oilConsumption;
     private final List<FuelTable> fuels = new ArrayList<>();
     private final ModConfigSpec.ConfigValue<List<? extends String>> oils;
     private final ModConfigSpec.ConfigValue<UnmodifiableConfig> coolants;
@@ -78,16 +78,16 @@ public final class EngineConfig {
                 .define("full_fluid_lists", false);
 
         builder.push("consumption");
-        fuelConsumption = builder.comment("Multiplier for fuel burned by all aircraft engines, including the turboprop.")
-                .defineInRange("fuel", 1.0, 0.0, 1000.0);
+        fuelConsumption = builder.comment("Factor (multiplier) for fuel burnt by all engines, default = 1.0 / 100%")
+                .define("fuel", (Number) 1.0, EngineConfig::validConsumption);
         oilConsumption = builder.comment("Multiplier for oil consumed by all aircraft engines.")
-                .defineInRange("oil", 1.0, 0.0, 1000.0);
+                .define("oil", (Number) 1.0, EngineConfig::validConsumption);
         builder.pop();
 
         builder.comment("Full fuel list for each piston engine family. Remove a fluid to disable it for that family.",
                 "Add quoted fluid IDs with a number, for example \"tfmg:creosote\" = 0.7.",
-                "A quoted #tag can also be added to allow all fluids in that tag.",
-                "Potency is reserved for later and currently has no effect.").push("fuels");
+                "the number represents the potency / power of the fuel. its currently only there as a placeholder, i want to add this in the future so keep everything at 1.0 for now.",
+                "A quoted #tag can also be added to allow all fluids in that tag.").push("fuels");
         for (var family : AircraftEngineFamily.values()) {
             var engine = ResourceLocation.fromNamespaceAndPath("create_aviate", family.registryName());
             fuels.add(new FuelTable(engine, fluidTable(builder, family.name().toLowerCase(Locale.ROOT), DEFAULT_FUELS)));
@@ -100,9 +100,14 @@ public final class EngineConfig {
                 value -> value instanceof String name && fluidId(name) != null);
         builder.pop();
 
-        builder.comment("Full list of coolants. Use fluid IDs or #tags. Potency currently has no effect.").push("coolants");
+        builder.comment("Full list of coolants. Use fluid IDs or #tags.",
+                "potency means how well a liquid cools an engine, currenly also only placeholders. sowwy").push("coolants");
         coolants = fluidTable(builder, "additional", DEFAULT_COOLANTS);
         builder.pop();
+    }
+
+    private static boolean validConsumption(Object value) {
+        return value instanceof Number number && number.doubleValue() >= 0.0 && number.doubleValue() <= 1000.0;
     }
 
     private static ModConfigSpec.ConfigValue<UnmodifiableConfig> fluidTable(ModConfigSpec.Builder builder, String key,
